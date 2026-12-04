@@ -7,9 +7,10 @@
 <meta name="description" content="Little Mischief Studio makes small, funny games for phones and browsers: Twisted Gossip, Haunted Landlord, Midnight Snack Raid and Lunchbox Boss.">
 <meta property="og:title" content="Little Mischief Studio">
 <meta property="og:description" content="Small games. Big mischief.">
-<meta property="og:image" content="img/twisted-gossip.jpg">
+<meta property="og:image" content="img/logo/logo-og.jpg">
 <meta name="theme-color" content="#2a1638">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%232a1638'/%3E%3Crect x='3' y='5' width='10' height='8' fill='%23ffc94a'/%3E%3Crect x='2' y='2' width='2' height='3' fill='%23ff5470'/%3E%3Crect x='12' y='2' width='2' height='3' fill='%23ff5470'/%3E%3Crect x='5' y='7' width='2' height='1' fill='%232a1638'/%3E%3Crect x='9' y='7' width='2' height='1' fill='%232a1638'/%3E%3Crect x='5' y='10' width='6' height='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="img/logo/head-64.png">
+<link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -39,7 +40,7 @@ canvas.px{image-rendering:pixelated;image-rendering:crisp-edges}
 
 /* ---------- top bar ---------- */
 .badge{position:fixed;top:16px;left:16px;z-index:20;display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;text-decoration:none;--px:4px}
-.badge canvas{width:40px;height:40px;background:var(--sun)}
+.badge .bhead{width:40px;height:auto;display:block}
 .badge b{display:block;font:700 17px/1 "Pixelify Sans",monospace}
 .badge small{display:block;font:500 12px/1.2 "Pixelify Sans",monospace;color:var(--soft);margin-top:3px}
 nav.top{position:fixed;top:20px;right:20px;z-index:20;display:flex;gap:16px}
@@ -121,7 +122,7 @@ footer .links{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;ma
  .games{grid-template-columns:1fr}
  .signs{grid-template-columns:1fr 1fr;gap:20px}
  nav.top{display:none}
- .badge b{font-size:15px}.badge canvas{width:34px;height:34px}
+ .badge b{font-size:15px}.badge .bhead{width:34px}
  #buddy canvas{width:48px;height:60px}
  #bub{margin-bottom:34px;padding:10px 12px}
  #bub p{font-size:14px}
@@ -142,7 +143,7 @@ footer .links{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;ma
 </div>
 <div id="wipe"></div>
 
-<a class="badge box" href="#top" aria-label="Little Mischief Studio, back to top"><canvas class="px" id="bimp" width="16" height="20"></canvas><span><b>Little Mischief</b><small>indie game studio</small></span></a>
+<a class="badge box" href="#top" aria-label="Little Mischief Studio, back to top"><img class="bhead" src="img/logo/head.png" alt="" width="40" height="39"><span><b>Little Mischief</b><small>indie game studio</small></span></a>
 <nav class="top"><a href="#games">Games</a><a href="about.html">About</a><a href="playground.html">Playground</a><a href="#contact">Contact</a></nav>
 
 <canvas id="town" class="px" aria-hidden="true"></canvas>
@@ -235,7 +236,7 @@ const BLINK=IMP.slice();BLINK[6]='.kyyyyyyyyyyyyk.';BLINK[7]=[...IMP[7]].map((c,
 const STEP=IMP.slice();STEP[17]='....kbbk.kbbk...';STEP[18]='...kkk....kkk...';
 function spr(ctx,map,ox=0,oy=0,pal=PAL){map.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=r[x];if(c!=='.'){ctx.fillStyle=pal[c];ctx.fillRect(ox+x,oy+y,1,1)}}})}
 function imp(cv,map){const c=cv.getContext('2d');c.clearRect(0,0,16,20);spr(c,map)}
-imp($('#bimp'),IMP);imp($('#mimp'),IMP);imp($('#iimp'),IMP);
+imp($('#mimp'),IMP);imp($('#iimp'),IMP);
 
 /* ---------- little pixel icons for the signs ---------- */
 const ICON={

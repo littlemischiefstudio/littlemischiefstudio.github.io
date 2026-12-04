@@ -18,7 +18,7 @@ canvas.px,img.px{image-rendering:pixelated;image-rendering:crisp-edges}
 
 /* header: badge + side menu + top links */
 .badge{position:fixed;top:16px;left:16px;z-index:20;display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;text-decoration:none;box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink)}
-.badge canvas{width:40px;height:40px;background:var(--sun)}
+.badge .bhead{width:40px;height:auto;display:block}
 .badge b{display:block;font:700 17px/1 "Pixelify Sans",monospace}
 .badge small{display:block;font:500 12px/1.2 "Pixelify Sans",monospace;color:var(--soft);margin-top:3px}
 .menu{position:fixed;left:18px;top:96px;z-index:20;display:flex;flex-direction:column;gap:2px}
@@ -41,13 +41,14 @@ canvas.px,img.px{image-rendering:pixelated;image-rendering:crisp-edges}
 #bub:before{content:"";position:absolute;left:-15px;bottom:10px;width:12px;height:12px;background:var(--ink);clip-path:polygon(100% 0,100% 100%,0 100%)}
 
 /* footer */
+.foot .flogo{display:block;width:260px;max-width:70%;height:auto;margin:0 auto 14px}
 .foot{margin-top:70px;text-align:center;color:var(--soft);font-size:14px}
 .foot .row{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin-bottom:6px}
 .foot a{font-weight:700}
 
 @media (max-width:760px){
  .badge{position:absolute;top:12px;left:12px}
- .badge b{font-size:15px}.badge canvas{width:34px;height:34px}
+ .badge b{font-size:15px}.badge .bhead{width:34px}
  .menu{position:absolute;top:22px;right:14px;left:auto;flex-direction:row;gap:12px}
  .menu small{display:none}
  .menu a{font-size:14px}
