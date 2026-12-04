@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twisted Gossip · Little Mischief Studio</title>
+<meta name="description" content="Twisted Gossip: Pass the gossip. Create the perfect lie.">
+<meta property="og:title" content="Twisted Gossip · Little Mischief Studio">
+<meta property="og:description" content="Twisted Gossip: Pass the gossip. Create the perfect lie.">
+<meta property="og:image" content="img/twisted-gossip.jpg">
+<meta name="theme-color" content="#2a1638">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%232a1638'/%3E%3Crect x='3' y='5' width='10' height='8' fill='%23ffc94a'/%3E%3Crect x='2' y='2' width='2' height='3' fill='%23ff5470'/%3E%3Crect x='12' y='2' width='2' height='3' fill='%23ff5470'/%3E%3Crect x='5' y='7' width='2' height='1' fill='%232a1638'/%3E%3Crect x='9' y='7' width='2' height='1' fill='%232a1638'/%3E%3Crect x='5' y='10' width='6' height='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>:root{--accent:#2ec4b6;--accentd:#1b8f85}
+
+.back{display:inline-block;margin-bottom:18px;font:700 15px "Pixelify Sans",monospace;text-decoration:none;color:var(--soft)}
+.back:hover{color:var(--accentd)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,62px);line-height:.95;margin:0 0 12px;color:var(--ink)}
+.hero .tl{font:600 20px/1.3 "Pixelify Sans",monospace;color:var(--accentd);margin:0 0 16px}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap}
+.cover{padding:0;overflow:hidden;transform:rotate(1.5deg)}
+.cover img{display:block;width:100%;height:auto}
+h2{font-size:30px;margin:0 0 14px}
+.about{margin-top:60px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+.about p{margin:0 0 14px}
+.feats{list-style:none;padding:0;margin:0}
+.feats li{padding:7px 0;border-bottom:3px dashed #e3d6c6}
+.facts{padding:18px 20px;align-self:start}
+.facts dt{font:700 14px "Pixelify Sans",monospace;color:var(--soft);margin-top:10px}
+.facts dt:first-child{margin-top:0}
+.facts dd{margin:0;font:600 17px "Pixelify Sans",monospace}
+.shots{margin-top:60px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.strip.wide{grid-template-columns:1fr 1fr}
+.strip figure{margin:0;padding:6px;background:var(--ink);border-radius:18px}
+.strip.wide figure{border-radius:10px}
+.strip img{display:block;width:100%;height:auto;border-radius:12px}
+.strip.wide img{border-radius:6px}
+.how{margin-top:60px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+.steps div{padding:18px;position:relative}
+.steps div:before{counter-increment:s;content:counter(s);display:block;width:44px;height:44px;background:var(--accent);color:#fff;font:700 26px/44px "Silkscreen",monospace;text-align:center;margin-bottom:10px;box-shadow:0 4px 0 var(--accentd)}
+.next{margin-top:64px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.next a{flex:1;min-width:220px;padding:16px 18px;text-decoration:none}
+.next small{display:block;font:600 13px "Pixelify Sans",monospace;color:var(--soft)}
+.next b{font:700 21px "Pixelify Sans",monospace}
+.next a:hover b{color:var(--accentd)}
+@media (max-width:860px){.hero,.about{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.strip.wide{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="badge box" href="index.html" aria-label="Little Mischief Studio home"><canvas class="px" id="bimp" width="16" height="20"></canvas><span><b>Little Mischief</b><small>indie game studio</small></span></a>
+<nav class="menu" aria-label="Main"><small>Menu</small><a href="index.html#games" aria-current="page">Games</a><a href="about.html">About</a><a href="playground.html">Playground</a></nav>
+<nav class="links" aria-label="Contact"><a href="mailto:littlemischiefstudio1609@gmail.com">Email</a><a href="https://littlemischiefstudio.github.io/twisted-gossip/privacy.html">Privacy</a></nav>
+<div class="page">
+<a class="back" href="index.html#games">&larr; All games</a>
+<div class="hero">
+ <div><h1>Twisted Gossip</h1><p class="tl">Pass the gossip. Create the perfect lie.</p><div class="tags"><span class="tag" style="--c:#7fd8d4">Puzzle</span><span class="tag soon">Coming soon</span><a class="tag" style="--c:#fff" href="https://littlemischiefstudio.github.io/twisted-gossip/privacy.html">Privacy policy</a></div></div>
+ <div class="cover box"><img src="img/twisted-gossip.jpg" alt="Twisted Gossip cover art" width="840" height="667"></div>
+</div>
+<div class="about">
+ <div><h2>What's it about?</h2><p>Something happened in the village. <i>The baker chased the chicken.</i> Boring.</p><p>Your job: make everyone believe something much juicier, like <i>the giant chicken dumped the baker</i>. You can't lie yourself. You can only choose <b>who hears the story, and in what order</b>. Every gossip twists it their own way.</p><ul class="feats"><li>🎭 <b>Drama Queen</b> makes everything GIANT</li><li>💍 <b>Romantic</b> turns every story into a wedding</li><li>🙃 <b>Contrarian</b> flips it to the opposite</li><li>❓ <b>Confused Uncle</b> mixes up who did what</li><li>…and 19 more gossips, each with their own twist</li><li>🧩 100 hand-checked puzzles across 10 worlds, from the Village to Space</li><li>🎪 A paper puppet-theatre look, drawn entirely in code</li></ul></div>
+ <dl class="facts box"><dt>Genre</dt><dd>Puzzle</dd><dt>Levels</dt><dd>100 in 10 worlds</dd><dt>Plays on</dt><dd>Android phones and browsers</dd><dt>Status</dt><dd>Coming soon to Google Play</dd></dl>
+</div>
+<div class="shots"><h2>Screenshots</h2><div class="strip"><figure><img src="img/shots/tg-1.jpg" alt="Twisted Gossip screenshot 1" loading="lazy" width="405" height="900"></figure><figure><img src="img/shots/tg-2.jpg" alt="Twisted Gossip screenshot 2" loading="lazy" width="405" height="900"></figure><figure><img src="img/shots/tg-3.jpg" alt="Twisted Gossip screenshot 3" loading="lazy" width="405" height="900"></figure><figure><img src="img/shots/tg-4.jpg" alt="Twisted Gossip screenshot 4" loading="lazy" width="405" height="900"></figure></div></div>
+<div class="how"><h2>How to play</h2><div class="steps"><div class="box">Read the true story, and the lie you want everyone to believe.</div><div class="box">Tap gossips in order. Each one twists the story their way.</div><div class="box">Get the whole town believing your lie in as few tries as possible.</div></div></div>
+<div class="next"><a class="box" href="lunchbox-boss.html"><small>&larr; Previous game</small><b>Lunchbox Boss</b></a><a class="box" href="haunted-landlord.html" style="text-align:right"><small>Next game &rarr;</small><b>Haunted Landlord</b></a></div>
+<div class="foot"><div class="row"><a href="index.html">Home</a><a href="index.html#games">Games</a><a href="about.html">About</a><a href="playground.html">Playground</a><a href="mailto:littlemischiefstudio1609@gmail.com">Email</a><a href="https://littlemischiefstudio.github.io/twisted-gossip/privacy.html">Twisted Gossip privacy policy</a></div>
+&copy; <span id="yr">2026</span> Little Mischief Studio</div>
+</div>
+<div id="buddy" aria-hidden="true"><canvas id="mimp" class="px" width="16" height="20"></canvas><div id="bub" class="box">Psst… did you hear about the giant chicken?</div></div>
+<script src="js/site.js"></script>
+</body>
+</html>

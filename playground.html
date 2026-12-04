@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playground · Little Mischief Studio</title>
+<meta name="description" content="Draw pixel blocks and watch our little imp run, jump and collect stars on them.">
+<meta property="og:title" content="Playground · Little Mischief Studio">
+<meta property="og:description" content="Draw pixel blocks and watch our little imp run and jump on them.">
+<meta property="og:image" content="img/twisted-gossip.jpg">
+<meta name="theme-color" content="#2a1638">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%232a1638'/%3E%3Crect x='3' y='5' width='10' height='8' fill='%23ffc94a'/%3E%3Crect x='2' y='2' width='2' height='3' fill='%23ff5470'/%3E%3Crect x='12' y='2' width='2' height='3' fill='%23ff5470'/%3E%3Crect x='5' y='7' width='2' height='1' fill='%232a1638'/%3E%3Crect x='9' y='7' width='2' height='1' fill='%232a1638'/%3E%3Crect x='5' y='10' width='6' height='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+:root{--accent:#2ec4b6;--accentd:#1b8f85}
+.page{max-width:1080px}
+h1{font-size:clamp(38px,6vw,58px);line-height:1;margin:0 0 8px}
+.sub{margin:0 0 26px;color:var(--soft);max-width:640px}
+.stage{padding:0;position:relative}
+#pg{display:block;width:100%;touch-action:none;cursor:crosshair;background:#fffdf8}
+.hud{position:absolute;top:10px;right:12px;font:700 18px "Silkscreen",monospace;background:var(--ink);color:var(--sun);padding:3px 10px;pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px}
+.sw{width:38px;height:38px;border:0;cursor:pointer;box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink);padding:0}
+.sw[aria-pressed=true]{outline:4px solid var(--sun);outline-offset:6px}
+.sw.erase{background:repeating-linear-gradient(45deg,#fff 0 6px,#f0b6c1 6px 12px)}
+.tools .gap{flex:1}
+.tools button.btn{border:0;cursor:pointer;font-size:17px;padding:6px 16px}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.tips div{padding:14px 16px;font-size:15px}
+.tips b{font:700 16px "Pixelify Sans",monospace;display:block;margin-bottom:2px}
+@media (max-width:760px){.tips{grid-template-columns:1fr}.tools{gap:10px}.sw{width:32px;height:32px}}
+</style>
+</head>
+<body>
+<a class="badge box" href="index.html" aria-label="Little Mischief Studio home"><canvas class="px" id="bimp" width="16" height="20"></canvas><span><b>Little Mischief</b><small>indie game studio</small></span></a>
+<nav class="menu" aria-label="Main"><small>Menu</small><a href="index.html#games">Games</a><a href="about.html">About</a><a href="playground.html" aria-current="page">Playground</a></nav>
+<nav class="links" aria-label="Contact"><a href="mailto:littlemischiefstudio1609@gmail.com">Email</a><a href="https://littlemischiefstudio.github.io/twisted-gossip/privacy.html">Privacy</a></nav>
+
+<div class="page">
+ <h1>Playground</h1>
+ <p class="sub">Draw some blocks and our little imp will run, jump and climb all over them. Grab the stars, build a tower, or trap him in a box. Go on, make some mischief.</p>
+ <div class="stage box"><canvas id="pg" class="px" aria-label="Drawing area. Draw blocks for the imp to run and jump on."></canvas><div class="hud" id="hud">★ 0</div></div>
+ <div class="tools" id="tools" role="toolbar" aria-label="Drawing tools">
+  <button class="sw" style="background:#2a1638" data-c="#2a1638" aria-label="Dark purple" aria-pressed="true"></button>
+  <button class="sw" style="background:#ff5470" data-c="#ff5470" aria-label="Pink" aria-pressed="false"></button>
+  <button class="sw" style="background:#ffc94a" data-c="#ffc94a" aria-label="Yellow" aria-pressed="false"></button>
+  <button class="sw" style="background:#2ec4b6" data-c="#2ec4b6" aria-label="Teal" aria-pressed="false"></button>
+  <button class="sw" style="background:#8b6fe8" data-c="#8b6fe8" aria-label="Purple" aria-pressed="false"></button>
+  <button class="sw" style="background:#ff9f5a" data-c="#ff9f5a" aria-label="Orange" aria-pressed="false"></button>
+  <button class="sw erase" data-c="" aria-label="Eraser" aria-pressed="false"></button>
+  <span class="gap"></span>
+  <button class="btn alt" id="jump">Jump!</button>
+  <button class="btn alt" id="reset">Start again</button>
+  <button class="btn alt" id="clear">Clear all</button>
+ </div>
+ <div class="tips">
+  <div class="box"><b>✏️ Draw</b>Click or drag on the board to place blocks. Pick the striped square to erase.</div>
+  <div class="box"><b>🦘 Jump</b>The imp jumps over small walls by himself. Tap him (or press Space) for an extra jump.</div>
+  <div class="box"><b>⌨️ Steer</b>On a computer, use the arrow keys to turn him around. Collect every star!</div>
+ </div>
+ <div class="foot"><div class="row"><a href="index.html">Home</a><a href="index.html#games">Games</a><a href="about.html">About</a><a href="mailto:littlemischiefstudio1609@gmail.com">Email</a><a href="https://littlemischiefstudio.github.io/twisted-gossip/privacy.html">Twisted Gossip privacy policy</a></div>&copy; <span id="yr">2026</span> Little Mischief Studio</div>
+</div>
+<div id="buddy" aria-hidden="true"><canvas id="mimp" class="px" width="16" height="20"></canvas><div id="bub" class="box">Hey, that's my cousin! Build him something fun.</div></div>
+<script src="js/site.js"></script>
+<script>
+(()=>{
+const cv=document.getElementById('pg'),ctx=cv.getContext('2d'),hud=document.getElementById('hud');
+const GW=48,GH=24;let C=16,grid=[],color='#2a1638',stars=[],score=0;
+const STAR=['...k...','..kyk..','kkkyykk','kyyyyyk','.kyyyk.','.kykyk.','kk...kk'];
+function blank(){grid=Array.from({length:GH},()=>Array(GW).fill(''))}
+function level(){blank();const k='#2a1638';
+ for(let x=0;x<GW;x++){grid[GH-1][x]=k;grid[GH-2][x]=x%7===3?'#ff5470':k}
+ for(let x=10;x<16;x++)grid[GH-6][x]='#2ec4b6';
+ for(let i=0;i<4;i++)for(let y=0;y<=i;y++)grid[GH-3-y][24+i]='#ffc94a';
+ for(let x=31;x<38;x++)grid[GH-9][x]='#8b6fe8';
+ for(let y=GH-5;y<GH-2;y++)grid[y][43]='#ff9f5a';
+ stars=[[13,GH-8],[26,GH-8],[34,GH-11],[5,GH-5],[45,GH-6]];imp.x=4;imp.y=GH-2;imp.vy=0;imp.dir=1}
+const imp={x:4,y:22,vy:0,dir:1,w:1.4,h:2.4,ground:false,stuck:0,t:0};
+function solid(cx,cy){if(cx<0||cx>=GW)return true;if(cy<0||cy>=GH)return false;return!!grid[cy][cx]}
+function boxHits(x,y){const l=Math.floor(x-imp.w/2),r=Math.floor(x+imp.w/2-.001),top=Math.floor(y-imp.h),bot=Math.floor(y-.001);for(let cy=top;cy<=bot;cy++)for(let cx=l;cx<=r;cx++)if(solid(cx,cy))return true;return false}
+function jump(v=21){if(imp.ground){imp.vy=-v;imp.ground=false;beep(520,.08)}}
+function step(dt){const G=62,SP=6.2;
+ // horizontal
+ const nx=imp.x+imp.dir*SP*dt;
+ if(!boxHits(nx,imp.y)){imp.x=nx;imp.stuck=0}
+ else if(!boxHits(nx,imp.y-1.05)&&imp.ground){imp.y-=1.05;imp.x=nx} // small step up
+ else{imp.stuck+=dt;if(imp.ground)jump();if(imp.stuck>.75||nx-imp.w/2<0||nx+imp.w/2>GW){imp.dir*=-1;imp.stuck=0}}
+ // vertical
+ imp.vy=Math.min(imp.vy+G*dt,40);const ny=imp.y+imp.vy*dt;
+ if(!boxHits(imp.x,ny)){imp.y=ny;imp.ground=false}
+ else{if(imp.vy>0){imp.y=Math.floor(ny-.001)+0;while(boxHits(imp.x,imp.y))imp.y-=.05;imp.ground=true}else{imp.y=Math.ceil(ny-imp.h)+imp.h}imp.vy=0}
+ if(imp.y>GH+4){imp.x=GW/2;imp.y=0;imp.vy=0;beep(220,.15)}
+ // stars
+ stars.forEach(s=>{if(!s.got&&Math.abs(s[0]+.5-imp.x)<1.2&&s[1]+.5>imp.y-imp.h-.3&&s[1]+.5<imp.y+.3){s.got=1;score++;hud.textContent='★ '+score;beep(880,.07);setTimeout(()=>beep(1175,.09),70);
+   if(stars.every(q=>q.got))setTimeout(newStars,600)}})}
+function newStars(){stars=[];for(let n=0,tries=0;n<5&&tries<400;tries++){const x=1+Math.random()*(GW-2)|0,y=2+Math.random()*(GH-6)|0;if(!grid[y][x]&&!grid[y+1]?.[x])stars.push([x,y]),n++}}
+// sound (tiny, after the first click)
+let ac=null;function beep(f,d){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+function wake(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}}
+// drawing
+function size(){const w=cv.parentElement.clientWidth;C=Math.max(6,Math.floor(w/GW));const dpr=Math.min(2,devicePixelRatio||1);cv.width=GW*C*dpr;cv.height=GH*C*dpr;cv.style.height=GH*C*(w/(GW*C))+'px';ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false}
+function render(t){ctx.fillStyle='#fffdf8';ctx.fillRect(0,0,GW*C,GH*C);
+ ctx.fillStyle='#f1e7d8';for(let y=0;y<GH;y++)for(let x=(y%2);x<GW;x+=2)ctx.fillRect(x*C,y*C,C,C);
+ for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const c=grid[y][x];if(c){ctx.fillStyle=c;ctx.fillRect(x*C,y*C,C,C);ctx.fillStyle='rgba(0,0,0,.22)';ctx.fillRect(x*C,y*C+C*.78,C,C*.22);ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(x*C,y*C,C,C*.14)}}
+ const s=C/7;stars.forEach(st=>{if(st.got)return;const bob=Math.sin(t*4+st[0])*C*.12;LM.spr(ctx,STAR,st[0]*C,st[1]*C+bob,s,{k:'#2a1638',y:'#ffc94a'})});
+ const sp=C*imp.w/16*1.15,px=imp.x*C,py=imp.y*C,w=16*sp,h=20*sp;const map=!imp.ground?LM.STEP:((t*8|0)%2?LM.STEP:LM.IMP);
+ ctx.save();ctx.translate(px,py-h);if(imp.dir<0){ctx.scale(-1,1);ctx.translate(-w/2,0)}else ctx.translate(-w/2,0);LM.spr(ctx,(t%3.5)<.12?LM.BLINK:map,0,0,sp);ctx.restore()}
+let last=performance.now();function loop(n){const dt=Math.min(.033,(n-last)/1000);last=n;step(dt);render(n/1000);requestAnimationFrame(loop)}
+// painting
+let painting=false;function cell(e){const r=cv.getBoundingClientRect();return[Math.floor((e.clientX-r.left)/r.width*GW),Math.floor((e.clientY-r.top)/r.height*GH)]}
+function onImp(cx,cy){return Math.abs(cx+.5-imp.x)<1.3&&cy+.5>imp.y-imp.h-.5&&cy+.5<imp.y+.5}
+function paint(e){const[x,y]=cell(e);if(x<0||y<0||x>=GW||y>=GH)return;if(color&&onImp(x,y))return;if(grid[y][x]!==color){grid[y][x]=color;if(color)beep(300+y*12,.03)}}
+cv.addEventListener('pointerdown',e=>{wake();const[x,y]=cell(e);if(onImp(x,y)){jump(24);return}painting=true;cv.setPointerCapture(e.pointerId);paint(e)});
+cv.addEventListener('pointermove',e=>{if(painting)paint(e)});
+addEventListener('pointerup',()=>painting=false);
+document.getElementById('tools').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;color=b.dataset.c;document.querySelectorAll('.sw').forEach(s=>s.setAttribute('aria-pressed',s===b))});
+document.getElementById('jump').onclick=()=>{wake();jump(24)};
+document.getElementById('reset').onclick=()=>{level();score=0;hud.textContent='★ 0'};
+document.getElementById('clear').onclick=()=>{blank();for(let x=0;x<GW;x++)grid[GH-1][x]='#2a1638';imp.y=Math.min(imp.y,GH-1)};
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp',' '].includes(e.key)&&document.activeElement.tagName!=='BUTTON'||e.key.startsWith('Arrow')){wake();if(e.key==='ArrowLeft')imp.dir=-1;if(e.key==='ArrowRight')imp.dir=1;if(e.key==='ArrowUp'||e.key===' ')jump(24);if(e.key.startsWith('Arrow')||e.key===' ')e.preventDefault()}});
+addEventListener('resize',size);size();level();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
