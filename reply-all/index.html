@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reply All</title>
+<meta name="description" content="Send one email: Can I leave early on Friday? 24 colleagues need to approve it first. A daily rule-stacking puzzle from Little Mischief Studio.">
+<meta name="theme-color" content="#3d5afe">
+<link rel="canonical" href="https://littlemischiefstudio.github.io/reply-all/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Little Mischief Studio">
+<meta property="og:title" content="Reply All: a daily email puzzle">
+<meta property="og:description" content="You want to send one email. 24 colleagues need to approve it first. New rules every day.">
+<meta property="og:url" content="https://littlemischiefstudio.github.io/reply-all/">
+<meta property="og:image" content="https://littlemischiefstudio.github.io/reply-all/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://littlemischiefstudio.github.io/reply-all/share.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='12' width='56' height='40' rx='8' fill='%23ffe45c' stroke='%231c1640' stroke-width='5'/%3E%3Cpath d='M6 16 L32 36 L58 16' fill='none' stroke='%231c1640' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="5" y="13" width="54" height="38" rx="8" fill="#ffe45c" stroke="#1c1640" stroke-width="5"/><path d="M8 17 L32 36 L56 17" fill="none" stroke="#1c1640" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+      <span class="brand-name">Reply<b>All</b></span>
+      <span class="daily" id="dailyNo">#1</span>
+    </div>
+    <div class="top-right">
+      <span class="timer" id="timer" title="Time (hints add 30s)">⏱ 0:00</span>
+      <button class="icon-btn" id="muteBtn" aria-label="Sound on/off">🔊</button>
+      <button class="icon-btn" id="helpBtn" aria-label="How to play">?</button>
+      <button class="icon-btn" id="restartBtn" aria-label="Start over">↺</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="compose panel" id="compose">
+      <div class="compose-title">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="ct-text">New message</span>
+        <span class="clock" id="clock">00:00</span>
+      </div>
+      <div class="field"><span class="lbl">To</span>
+        <span class="chip"><span class="mini-av" id="toAv"></span>Priya Raman</span>
+      </div>
+      <div class="field cc-field"><span class="lbl">Cc</span><div class="cc" id="ccList"></div></div>
+      <div class="field"><span class="lbl">Subject</span><b>Quick question 🙏</b><span class="date" id="dateLbl"></span></div>
+      <div class="editor-wrap">
+        <textarea id="mail" spellcheck="false" autocomplete="off" autocapitalize="sentences" placeholder="Can I leave early on Friday?"></textarea>
+        <div class="stamp-big" id="bigStamp">APPROVED</div>
+      </div>
+      <div class="toolbar" id="toolbar" aria-label="Insert"></div>
+      <div class="meta-row">
+        <span id="charCount">0 characters</span>
+        <span id="wordCount">0 words</span>
+      </div>
+      <div class="status-strip" id="strip"></div>
+      <div class="send-row">
+        <div class="progress"><div class="bar" id="bar"></div><span class="ptext" id="ptext">0 / 24 approved</span></div>
+        <button class="btn btn-send" id="sendBtn"><span>Send</span> ✈️</button>
+      </div>
+    </section>
+
+    <section class="thread" aria-live="polite">
+      <div class="thread-head">
+        <h2>Approval thread</h2>
+        <span class="thread-sub" id="threadSub">1 person needs to approve this</span>
+      </div>
+      <div class="rules" id="rules"></div>
+      <div class="waiting" id="waiting"><span class="dots"><i></i><i></i><i></i></span> someone else is typing…</div>
+    </section>
+  </main>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<!-- Intro / help -->
+<div class="modal-bg" id="introModal" hidden>
+  <div class="modal pop">
+    <div class="intro-cast" id="introCast"></div>
+    <h1 class="title">Reply<b>All</b></h1>
+    <p class="lead">You want to send <b>one</b> email:<br><span class="quote">“Can I leave early on Friday?”</span></p>
+    <ul class="how">
+      <li><span>📎</span><p>Every approver adds <b>one rule</b>. The next one joins only when every rule passes.</p></li>
+      <li><span>✅</span><p>Every rule is checked <b>live</b>, forever. New rules will break old ones.</p></li>
+      <li><span>⏱</span><p>The clock runs. <b>Hints cost +30s</b>. Some rules change while you type.</p></li>
+      <li><span>📅</span><p><b>New rules every day</b>: a different buzzword, banned letter, rhyme, limits and order. Everyone gets the same puzzle.</p></li>
+    </ul>
+    <button class="btn btn-big" id="startBtn">Start writing ✏️</button>
+    <p class="fine">Little Mischief Studio · progress saves on this device</p>
+  </div>
+</div>
+
+<!-- Sending -->
+<div class="modal-bg dark" id="sendingModal" hidden>
+  <div class="sending">
+    <div class="plane" id="plane">✉️</div>
+    <div class="send-steps" id="sendSteps"></div>
+    <div class="send-bar"><div id="sendBar"></div></div>
+  </div>
+</div>
+
+<!-- Reply-all disaster -->
+<div class="chaos" id="chaos" hidden>
+  <div class="chaos-banner">
+    <div class="cb-top">↩️↩️ <b>REPLY ALL</b></div>
+    <div class="cb-sub">sent to <b>everyone@bloop.corp</b> (4,812 people)</div>
+    <div class="cb-count"><span id="replyCount">0</span> replies</div>
+  </div>
+  <div class="chaos-field" id="chaosField"></div>
+  <div class="final-reply" id="finalReply" hidden></div>
+</div>
+
+<!-- Win -->
+<div class="modal-bg" id="winModal" hidden>
+  <div class="modal pop win">
+    <div class="win-stamp">APPROVED</div>
+    <h2 class="win-title">You may leave early on Friday*</h2>
+    <p class="win-fine">*after you reply to 4,812 emails</p>
+    <div class="stats" id="stats"></div>
+    <div class="squares" id="squares"></div>
+    <div class="final-mail">
+      <div class="fm-head"><b>From:</b> you · <b>To:</b> everyone@bloop.corp (4,812)</div>
+      <div class="fm-body" id="finalMail"></div>
+    </div>
+    <div class="share-card" id="shareCard"></div>
+    <div class="win-btns">
+      <button class="btn btn-big" id="shareBtn">Copy result 📋</button>
+      <button class="btn btn-alt" id="againBtn">Practice again</button>
+    </div>
+    <p class="fine" id="nextPuzzle"></p>
+  </div>
+</div>
+
+<script src="js/rules.js"></script>
+<script src="js/avatars.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
