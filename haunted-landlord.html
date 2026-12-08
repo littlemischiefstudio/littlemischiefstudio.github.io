@@ -41,6 +41,7 @@ h2{font-size:30px;margin:0 0 14px}
 .shots{margin-top:60px}
 .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .strip.wide{grid-template-columns:1fr 1fr}
+.strip.wide.three{grid-template-columns:repeat(3,1fr)}
 .strip figure{margin:0;padding:6px;background:var(--ink);border-radius:18px}
 .strip.wide figure{border-radius:10px}
 .strip img{display:block;width:100%;height:auto;border-radius:12px}
@@ -54,7 +55,7 @@ h2{font-size:30px;margin:0 0 14px}
 .next small{display:block;font:600 13px "Pixelify Sans",monospace;color:var(--soft)}
 .next b{font:700 21px "Pixelify Sans",monospace}
 .next a:hover b{color:var(--accentd)}
-@media (max-width:860px){.hero,.about{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.strip.wide{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+@media (max-width:860px){.hero,.about{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.strip.wide,.strip.wide.three{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
